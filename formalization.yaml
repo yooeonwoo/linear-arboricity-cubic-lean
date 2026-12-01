@@ -1,113 +1,92 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Linear Arboricity of Cubic Graphs (Akiyama-Exoo-Harary 1981) in Lean 4"
-  description: >-
-    A complete, sorry-free Lean 4 / Mathlib formalization of Akiyama, Exoo, and Harary's
-    (1981) theorem that every finite nonempty 3-regular (cubic) simple graph has linear
-    arboricity equal to 2. Matches
-    LinearArboricityConjecture.linear_arboricity_conjecture.variants.cubic from
-    google-deepmind/formal-conjectures verbatim.
+  name: Linear Arboricity of Cubic Graphs (Akiyama-Exoo-Harary 1981) in Lean 4
+  description: A complete, sorry-free Lean 4 / Mathlib formalization of Akiyama, Exoo, and Harary's (1981)
+    theorem that every finite nonempty 3-regular (cubic) simple graph has linear arboricity equal to 2.
+    Matches LinearArboricityConjecture.linear_arboricity_conjecture.variants.cubic from google-deepmind/formal-conjectures
+    verbatim.
   authors:
-    - name: "Eonwoo Yoo"
-      github: "yooeonwoo"
-  license: "Apache-2.0"
+  - Eonwoo Yoo (yooeonwoo)
+  license: Apache-2.0
   responsible_maintainers:
-    - name: "Eonwoo Yoo"
-      github: "yooeonwoo"
-
+  - Eonwoo Yoo (yooeonwoo)
 classification:
-  arxiv: ["math.CO"]
-  msc2020: ["05C70", "05C05"]
-
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C70
+  - 05C05
 sources:
-  - title: "Covering and packing in graphs IV: Linear arboricity"
-    authors:
-      - "Jin Akiyama"
-      - "Geoffrey Exoo"
-      - "Frank Harary"
-    id: "doi:10.1002/net.3230110108"
-    type: "paper"
-    location: "https://doi.org/10.1002/net.3230110108"
-    relationship: "independently-proves"
-    note: >-
-      Networks 11(1) (1981), 69-72. Proves la(G) = 2 for every finite nonempty 3-regular graph.
-      This Lean 4 formalization gives a self-contained extremal proof for all finite subcubic
-      graphs: first constructing a max-degree-2 edge bipartition (R, B) via a max-cut
-      2-vertex-coloring and Hall's marriage theorem on degree-3 vertices of the bipartite crossing
-      subgraph, and then minimizing |pi_0(R)| + |pi_0(B)| to eliminate monochromatic cycles by
-      flipping an edge between distinct opposite-color components.
-    license: "unknown"
-    author_endorsement: "not-contacted"
-
+- title: 'Covering and packing in graphs IV: Linear arboricity'
+  authors:
+  - Jin Akiyama
+  - Geoffrey Exoo
+  - Frank Harary
+  id: doi:10.1002/net.3230110108
+  type: paper
+  location: https://doi.org/10.1002/net.3230110108
+  relationship: independently-proves
+  note: 'Networks 11(1) (1981), 69-72. Proves la(G) = 2 for every finite nonempty 3-regular graph. This
+    Lean 4 formalization gives a self-contained extremal proof for all finite subcubic graphs: first constructing
+    a max-degree-2 edge bipartition (R, B) via a max-cut 2-vertex-coloring and Hall''s marriage theorem
+    on degree-3 vertices of the bipartite crossing subgraph, and then minimizing |pi_0(R)| + |pi_0(B)|
+    to eliminate monochromatic cycles by flipping an edge between distinct opposite-color components.'
+  license: unknown
+  author_endorsement: not-contacted
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/LinearArboricityConjecture.lean"
-    relationship: "builds-on"
-    note: >-
-      Definitions IsLinearForest, HasLinearForestDecomposition, and linearArboricity and
-      theorem declaration LinearArboricityConjecture.linear_arboricity_conjecture.variants.cubic
-      match google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb
-      verbatim.
-
+- id: https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/LinearArboricityConjecture.lean
+  relationship: builds-on
+  note: Definitions IsLinearForest, HasLinearForestDecomposition, and linearArboricity and theorem declaration
+    LinearArboricityConjecture.linear_arboricity_conjecture.variants.cubic match google-deepmind/formal-conjectures
+    commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
 status:
-  scope: >-
-    Proves LinearArboricityConjecture.linear_arboricity_conjecture.variants.cubic
-    unconditionally without sorry, native_decide, or custom axioms.
+  scope: Proves LinearArboricityConjecture.linear_arboricity_conjecture.variants.cubic unconditionally
+    without sorry, native_decide, or custom axioms.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
-
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - method: "agent"
-      models: ["gemini-4-neon"]
-      framework: "AI-assisted Lean 4 formalization"
-      tool_setup: >-
-        Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized the
-        912-line max-cut + Hall marriage + component-count minimization proof from scratch;
-        coordination, originality audit, Lean 4.35.0-rc2 packaging, and independent
-        verification by Eonwoo Yoo with Gemini 4 Neon.
-      cost:
-        wall_time: "completed on 2026-11-29"
-        spend_usd: "subscription-based"
-        hardware: "Apple Silicon Mac and GitHub Actions"
-      prompting_notes: >-
-        Human maintainer supplied the upstream Formal Conjectures statement, enforced strict
-        originality and standard-axiom constraints, and ran independent kernel and comparator
-        verification.
-  spend_usd: "subscription-based"
-  notes: >-
-    Developed with AI assistance under human direction and verified mechanically by Lean 4,
-    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
-
+  - method: agent
+    models:
+    - gemini-4-neon
+    framework: AI-assisted Lean 4 formalization
+    tool_setup: 'Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized the
+      912-line max-cut + Hall marriage + component-count minimization proof from scratch; coordination,
+      originality audit, Lean 4.35.0-rc2 packaging, and independent verification by Eonwoo Yoo with Gemini
+      4 Neon.'
+    cost:
+      wall_time: completed on 2026-11-29
+      spend_usd: subscription-based
+      hardware: Apple Silicon Mac and GitHub Actions
+    prompting_notes: Human maintainer supplied the upstream Formal Conjectures statement, enforced strict
+      originality and standard-axiom constraints, and ran independent kernel and comparator verification.
+  spend_usd: subscription-based
+  notes: Developed with AI assistance under human direction and verified mechanically by Lean 4, leanchecker,
+    and Palomar Comparator (Lean, NanoDa, and con-ron).
 fidelity:
-  divergences: >-
-    All definitions and LinearArboricityConjecture.linear_arboricity_conjecture.variants.cubic
-    match google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb
-    verbatim. No hypotheses were added, strengthened, or weakened.
-
+  divergences: All definitions and LinearArboricityConjecture.linear_arboricity_conjecture.variants.cubic
+    match google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
+    No hypotheses were added, strengthened, or weakened.
 review:
-  status: "self-assessed"
+  status: self-assessed
   reviewers:
-    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
-  notes: >-
-    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
-    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
-    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
-
+  - Eonwoo Yoo (statement fidelity audit, originality audit, packaging, and mechanical verification)
+  notes: Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel checks,
+    leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and con-ron). No independent
+    human domain-expert mathematical referee has reviewed the proof.
 alignment:
-  namespace: "LinearArboricityConjecture"
+  namespace: LinearArboricityConjecture
   statements:
-    - source: "Akiyama-Exoo-Harary (1981) / FormalConjectures Wikipedia/LinearArboricityConjecture.lean"
-      lean: "LinearArboricityConjecture.linear_arboricity_conjecture.variants.cubic"
-      module: "Solution"
-      status: "proved"
-      note: >-
-        Exact type signature and declaration name of
-        LinearArboricityConjecture.linear_arboricity_conjecture.variants.cubic; proved using
-        only [propext, Classical.choice, Quot.sound].
-
-acknowledgements: >-
-  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  - source: Akiyama-Exoo-Harary (1981) / FormalConjectures Wikipedia/LinearArboricityConjecture.lean
+    lean: LinearArboricityConjecture.linear_arboricity_conjecture.variants.cubic
+    module: Solution
+    status: proved
+    note: Exact type signature and declaration name of LinearArboricityConjecture.linear_arboricity_conjecture.variants.cubic;
+      proved using only [propext, Classical.choice, Quot.sound].
+acknowledgements: Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
   from Google DeepMind's Formal Conjectures repository (Apache-2.0).
